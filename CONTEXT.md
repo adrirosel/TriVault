@@ -66,6 +66,8 @@ trivault/
 ├── .github/
 │   └── workflows/                    # Pipelines de CI/CD con GitHub Actions
 ├── docs/
+│   ├── estado-actual.md              # Estado del código: modelo, reglas, API, tests (mantener al día)
+│   ├── hoja-de-ruta.md               # Siguientes pasos backend-first
 │   └── especificacion-tecnica.md     # Especificación funcional y técnica inicial
 ├── backend/                          # API FastAPI (Root Directory en Vercel)
 │   ├── app/
@@ -163,7 +165,11 @@ Endpoints: `GET /analytics/summary`, `/analytics/cashflow?date_from&date_to&tz&m
 
 **Estado Fase 1 (gate):** **APROBADA** — PR #1 fusionada en `main` con CI en verde (2026-11-27).
 
-**Estado Fase 2 (gate):** analytics, fondos/aportaciones, dashboard con Recharts y página de Inversiones implementados con tests (47 en verde). Pendiente: CI en verde en la PR y revisión del autor. Además se añadió la **PWA instalable** (lectura sin conexión, ver README).
+**Estado Fase 2 (gate):** **APROBADA** — PR #3 fusionada en `main` (analytics, fondos/aportaciones, dashboard e Inversiones; 47 tests). También fusionada la **PWA instalable** (PR #2).
+
+**Siguientes pasos:** la fuente de verdad es [docs/hoja-de-ruta.md](docs/hoja-de-ruta.md) (Bloque 0 de deuda técnica → Fase 3 → Fase 4). El estado detallado del código está en [docs/estado-actual.md](docs/estado-actual.md); actualízalo al cerrar cada hito.
+
+**Regla de frontend mínimo:** hasta que el autor rediseñe la interfaz, cada hito se valida por la API y su frontend se limita a formularios y listas funcionales con los componentes existentes (`Layout`, `Input`, `Select`, `Button`). No invertir en trabajo visual.
 
 **Decisiones de Fase 1 (cierre):**
 - Solo se admite la divisa `EUR` (multidivisa fuera de alcance); las transferencias entre divisas distintas se rechazan.
