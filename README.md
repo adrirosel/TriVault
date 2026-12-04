@@ -46,25 +46,29 @@ trivault/
 ├── .gitignore                    # Exclusión de secretos (.env), dependencias y builds
 ├── .github/workflows/ci.yml      # CI: ruff, Alembic, Pytest y build del frontend
 ├── docs/
+│   ├── estado-actual.md          # Qué hay hecho: arquitectura, modelo, reglas, API, tests
+│   ├── hoja-de-ruta.md           # Siguientes pasos (backend primero, frontend mínimo)
 │   └── especificacion-tecnica.md # Especificación funcional y técnica base
 ├── backend/                      # API REST en FastAPI + SQLAlchemy + Alembic
-└── frontend/                     # SPA en React + Vite + TypeScript + Tailwind
+└── frontend/                     # SPA en React + Vite + TypeScript + Tailwind (PWA)
 ```
+
+### Documentación
+
+| Documento | Contenido |
+|---|---|
+| [docs/estado-actual.md](docs/estado-actual.md) | Fotografía del proyecto: arquitectura, modelo de datos, reglas de negocio, referencia de la API, tests/CI y limitaciones |
+| [docs/hoja-de-ruta.md](docs/hoja-de-ruta.md) | Siguientes pasos: deuda técnica → Fase 3 (importación ImaginBank/Revolut/MyInvestor, webhook, Telegram) → Fase 4 (Supabase + Vercel) |
+| [CONTEXT.md](CONTEXT.md) | Visión, reglas de trabajo con IA, modelo y fases |
+| [docs/especificacion-tecnica.md](docs/especificacion-tecnica.md) | Especificación original |
 
 ---
 
 ## 3.1 Estado de las fases
 
-**Fase 1: APROBADA** (PR #1, CI en verde). **Fase 2: implementada**, pendiente de CI en su PR y revisión.
+**Fase 1 ✅ · PWA ✅ · Fase 2 ✅** (PR #1–#3 fusionadas en `main`). **Siguiente: Bloque 0 de deuda técnica y Fase 3.** El detalle está en [docs/estado-actual.md](docs/estado-actual.md) y [docs/hoja-de-ruta.md](docs/hoja-de-ruta.md).
 
-| Entregable | Estado |
-|---|---|
-| Fase 1 — Backend núcleo, auth JWT, cuentas, categorías, transacciones/transferencias atómicas, edición completa, CI | Completo |
-| PWA instalable con lectura sin conexión y layout móvil | Completo |
-| Fase 2 — Fondos indexados (`/funds`, aportaciones compra/venta, efectivo del bróker, posiciones históricas) | Completo |
-| Fase 2 — Analytics (`/analytics/summary`, `/cashflow`, `/inflation`, `/funds`) + filtros en `GET /transactions` | Completo |
-| Fase 2 — Dashboard con Recharts (reparto por cubo, ingresos vs gastos, gasto por categoría, inflación, fondos) y página Inversiones | Completo |
-| CSV / Webhook / Telegram (Fase 3), Supabase prod (Fase 4) | Fuera de alcance actual |
+> **Frontend mínimo**: hasta el rediseño, el frontend se limita a lo imprescindible para usar cada funcionalidad del backend.
 
 ### Tests y lint (backend)
 
